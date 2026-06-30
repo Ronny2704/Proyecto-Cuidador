@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Cuidador - Bienvenidos</title>
+    <style>
+        /* Paleta de colores basada en la imagen de referencia */
+        :root {
+            --bg-crema: #F4EBE1;       /* El tono crema cálido de fondo */
+            --cafe-oscuro: #4A3525;    /* Café chocolate para el botón principal y títulos */
+            --cafe-medio: #8C6D53;     /* Café suave para el eslogan */
+            --cafe-claro: #D9C3B0;     /* Para detalles o textos secundarios */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-crema);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden; /* Evita desbordamiento horizontal en móviles */
+        }
+
+        /* Contenedor principal de la portada */
+        .portada-container {
+            text-align: center;
+            padding: 30px 20px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        /* --- ANIMACIONES --- */
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes latidoPatitas {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(10deg) scale(1.15); }
+        }
+
+        /* --- ESTILOS DE LOS ELEMENTOS --- */
+
+        .titulo-contenedor {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: var(--cafe-oscuro);
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        /* Contenedor de emojis con su animación continua */
+        .emoji-patita {
+            font-size: 2.8rem;
+            display: inline-block;
+            animation: latidoPatitas 2s ease-in-out infinite;
+        }
+        
+        .patita-der {
+            animation-delay: 0.3s;
+        }
+
+        /* Eslogan lindo */
+        .eslogan {
+            font-size: 1.3rem;
+            color: var(--cafe-medio);
+            margin-bottom: 45px;
+            font-style: italic;
+            line-height: 1.5;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.4s forwards;
+        }
+
+        /* Enlace contenedor del botón para la redirección */
+        .enlace-iniciar {
+            text-decoration: none;
+            display: inline-block;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.8s forwards;
+        }
+
+        /* Botón Oscuro con Animaciones */
+        .btn-iniciar {
+            background-color: var(--cafe-oscuro);
+            color: var(--bg-crema);
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            padding: 16px 50px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(74, 53, 37, 0.2);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 100%; /* Ocupa todo el contenedor del enlace */
+        }
+
+        /* Animación al pasar el mouse (Hover) - Solo en dispositivos con puntero (PC) */
+        @media (hover: hover) {
+            .btn-iniciar:hover {
+                transform: scale(1.06);
+                box-shadow: 0 10px 25px rgba(74, 53, 37, 0.35);
+                background-color: #36261a;
+            }
+        }
+
+        /* Animación al hacer click (Selected/Active) - Funciona genial en pantallas táctiles */
+        .btn-iniciar:active {
+            transform: scale(0.95);
+            box-shadow: 0 4px 8px rgba(74, 53, 37, 0.2);
+        }
+
+        /* --- RESPONSIVIDAD PARA CELULARES (Pantallas de menos de 600px) --- */
+        @media (max-width: 600px) {
+            .titulo-contenedor {
+                flex-direction: column; /* Acomoda las patitas arriba y abajo si no caben a los lados */
+                gap: 10px;
+            }
+
+            h1 {
+                font-size: 2.5rem; /* Título un poco más pequeño en celular */
+            }
+
+            .emoji-patita {
+                font-size: 2.2rem; /* Patitas más discretas */
+            }
+
+            .eslogan {
+                font-size: 1.1rem; /* Texto legible sin desbordar */
+                margin-bottom: 35px;
+                padding: 0 10px;
+            }
+
+            .btn-iniciar {
+                font-size: 1.1rem;
+                padding: 14px 40px;
+                width: 100%; /* Botón más cómodo de presionar con el pulgar */
+            }
+            
+            .enlace-iniciar {
+                width: 85%; /* El botón se adapta al ancho de la pantalla del celular */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="portada-container">
+        
+        <!-- Título con emojis de patitas -->
+        <div class="titulo-contenedor">
+            <span class="emoji-patita patita-izq">🐾</span>
+            <h1>Proyecto Cuidador</h1>
+            <span class="emoji-patita patita-der">🐾</span>
+        </div>
+
+        <!-- Eslogan lindo -->
+        <p class="eslogan">"Porque el amor por ellos no se toma vacaciones. Manos expertas, colitas felices."</p>
+
+        <!-- Redirección al archivo de los paquetes mediante el botón -->
+        <a href="presentacion.html" class="enlace-iniciar">
+            <button class="btn-iniciar">INICIAR</button>
+        </a>
+
+    </main>
+
+</body>
+</html>

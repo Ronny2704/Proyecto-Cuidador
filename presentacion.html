@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Cuidador - Propuesta</title>
+    <style>
+        /* Paleta de colores mejorada para mayor contraste */
+        :root {
+            --bg-fondo: #F4EBE1;          /* Crema de fondo general */
+            --recuadro-aviso: #FFFFFF;    /* Blanco para resaltar el aviso inicial */
+            --cafe-oscuro: #4A3525;       /* Textos principales y fondo Premium */
+            --cafe-medio: #8C6D53;        /* Fondo del encabezado Regular */
+            --cafe-intermedio: #A68A74;   /* Fondo del encabezado Básico */
+            --naranja-cafe: #C87A4B;      /* Café hacia naranja para los botones "Me interesa" */
+            --naranja-hover: #B0653A;     /* Hover de botones principales */
+            
+            /* Fondos específicos para las tarjetas */
+            --bg-tarjeta-basica: #FFFFFF;  
+            --bg-tarjeta-regular: #FFFDF9; /* Crema-arena claro que contrasta perfecto con el fondo */
+            --bg-tarjeta-premium: #FAF6F0; 
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-fondo);
+            color: var(--cafe-oscuro);
+            padding: 30px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Título con huellitas */
+        .titulo-principal {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        /* Recuadro de aviso superior */
+        .aviso-bienvenida {
+            background-color: var(--recuadro-aviso);
+            border-left: 5px solid var(--cafe-medio);
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 700px;
+            width: 100%;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 12px rgba(74, 53, 37, 0.08);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        /* Contenedor de bloques/paquetes */
+        .seccion-paquetes {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            max-width: 650px;
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        /* --- EFECTO DE TARJETA INTERACTIVA CON ANIMACIÓN --- */
+        .tarjeta-paquete {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(74, 53, 37, 0.06);
+            display: flex;
+            flex-direction: column;
+            border: 2px solid transparent;
+            
+            /* Suaviza el movimiento al entrar y salir con el cursor */
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        /* Al pasar el cursor (Hover), la tarjeta "flota" suavemente hacia arriba */
+        .tarjeta-paquete:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 15px 30px rgba(74, 53, 37, 0.15);
+        }
+
+        /* Subtítulos superiores de cada paquete */
+        .header-paquete {
+            padding: 16px;
+            text-align: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        /* Asignación de fondos y bordes por paquete */
+        .tarjeta-paquete.basico {
+            background-color: var(--bg-tarjeta-basica);
+            border-color: var(--cafe-intermedio);
+        }
+        .tarjeta-paquete.basico .header-paquete {
+            background-color: var(--cafe-intermedio);
+        }
+
+        .tarjeta-paquete.regular {
+            background-color: var(--bg-tarjeta-regular);
+            border-color: var(--cafe-medio); 
+        }
+        .tarjeta-paquete.regular .header-paquete {
+            background-color: var(--cafe-medio);
+        }
+
+        .tarjeta-paquete.premium {
+            background-color: var(--bg-tarjeta-premium);
+            border-color: var(--cafe-oscuro);
+        }
+        .tarjeta-paquete.premium .header-paquete {
+            background-color: var(--cafe-oscuro);
+        }
+
+        /* Cuerpo de la información */
+        .cuerpo-paquete {
+            padding: 25px 20px;
+        }
+
+        .seccion-titulo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(74, 53, 37, 0.15);
+            padding-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        /* Viñetas principales (·) */
+        ul > li {
+            font-weight: bold;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+        ul > li::before {
+            content: "· ";
+            font-weight: bold;
+        }
+
+        /* Sub-viñetas (-) */
+        ul ul {
+            list-style: none;
+            padding-left: 18px;
+            margin-bottom: 0;
+        }
+        ul ul li {
+            font-weight: normal;
+            font-size: 0.95rem;
+            margin-top: 3px;
+            color: #333;
+        }
+        ul ul li::before {
+            content: "- ";
+        }
+
+        .total-parcial {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin: 15px 0;
+            color: var(--cafe-oscuro);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Recuadro punteado unificado e impecable para TODOS los totales */
+        .total-final {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin: 20px 0;
+            padding: 12px;
+            background-color: rgba(200, 122, 75, 0.12);
+            border-radius: 8px;
+            text-align: center;
+            border: 2px dashed var(--naranja-cafe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Contenedor de imágenes */
+        .contenedor-imagen {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .contenedor-imagen img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+            object-fit: cover;
+        }
+
+        /* Botón Enlace de WhatsApp - Adaptado con la estética anterior */
+        .btn-interesa {
+            background-color: var(--naranja-cafe);
+            color: white;
+            text-decoration: none; /* Quita el subrayado de enlace */
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(200, 122, 75, 0.2);
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-interesa:hover {
+            background-color: var(--naranja-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(200, 122, 75, 0.3);
+            color: white;
+        }
+
+        .btn-interesa:active {
+            transform: translateY(1px);
+        }
+
+        /* Enlace y Botón de Inicio (Regresar) */
+        .enlace-regresar {
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+
+        .btn-regresar {
+            background-color: transparent;
+            color: var(--cafe-oscuro);
+            border: 2px solid var(--cafe-oscuro);
+            padding: 12px 35px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-regresar:hover {
+            background-color: var(--cafe-oscuro);
+            color: var(--bg-fondo);
+            box-shadow: 0 4px 10px rgba(74, 53, 37, 0.15);
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="titulo-principal">🐾 Proyecto Cuidador 🐾</h1>
+
+    <div class="aviso-bienvenida">
+        💡 Se creó esta página personalizada para proponerle un negocio nuevo que beneficie a todos, se crearon 3 paquetes individuales completamente distintos con precios variados, seleccione el que se adapte mejor a lo que desea.
+    </div>
+
+    <main class="seccion-paquetes">
+
+        <section class="tarjeta-paquete basico">
+            <div class="header-paquete">🦮 Paquete Básico</div>
+            <div class="cuerpo-paquete">
+                <div class="seccion-titulo">🐶 Cuidado de perrita (Lee) diario</div>
+                <ul>
+                    <li>🧼 Limpieza completa
+                        <ul>
+                            <li>🛁 baño cada mes</li>
+                        </ul>
+                    </li>
+                    <li>🩺 Atención de salud
+                        <ul>
+                            <li>❤️ curación de heridas por accidentes</li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="total-parcial">💰 TOTAL: $200MXN a la semana</div>
+                
+                <div class="seccion-titulo" style="margin-top: 25px;">🚗 + Lavado de auto</div>
+                <ul>
+                    <li>🧽 Lavar el auto dos veces a la semana (por lavada $100MXN)</li>
+                </ul>
+                
+                <div class="total-final">✨ TOTAL: $400MXN ✨</div>
+                
+                <div class="contenedor-imagen">
+                    <img src="imagenes/lee1.png" alt="Perrita Lee - Básico" onerror="this.onerror=null; this.src='https://via.placeholder.com/450x300?text=Imagen+Lee+1+🐾';">
+                </div>
+                
+                <a href="https://api.whatsapp.com/send?phone=525649982412&text=¡Hola!%20Me%20interesa%20el%20Paquete%20Básico%20del%20Proyecto%20Cuidador%20🐾" target="_blank" class="btn-interesa">
+                    👍 Me interesa
+                </a>
+            </div>
+        </section>
+
+        <section class="tarjeta-paquete regular">
+            <div class="header-paquete">🐕 Paquete Regular</div>
+            <div class="cuerpo-paquete">
+                <div class="seccion-titulo">🐶 Cuidado de perrita (Lee) diario</div>
+                <ul>
+                    <li>🧼 Limpieza completa
+                        <ul>
+                            <li>🛁 baño cada mes</li>
+                            <li>🪮 cepillado de pelo constante</li>
+                        </ul>
+                    </li>
+                    <li>🩺 Atención de salud
+                        <ul>
+                            <li>❤️ curación de heridas</li>
+                            <li>🩹 cuidado para futuras operaciones</li>
+                        </ul>
+                    </li>
+                    <li>🌳 Paseo una vez a la semana (cada viernes)</li>
+                </ul>
+                <div class="total-parcial">💰 TOTAL: $250MXN</div>
+                
+                <div class="seccion-titulo" style="margin-top: 25px;">🚗 + Lavado de auto</div>
+                <ul>
+                    <li>🎁 Lavar el auto una vez a la semana (gratis)</li>
+                </ul>
+
+                <div class="total-final">✨ TOTAL: $250MXN ✨</div>
+                
+                <div class="contenedor-imagen">
+                    <img src="imagenes/lee2.png" alt="Perrita Lee - Regular" onerror="this.onerror=null; this.src='https://via.placeholder.com/450x300?text=Imagen+Lee+2+🐾';">
+                </div>
+                
+                <a href="https://api.whatsapp.com/send?phone=525649982412&text=¡Hola!%20Me%20interesa%20el%20Paquete%20Regular%20del%20Proyecto%20Cuidador%20🐾" target="_blank" class="btn-interesa">
+                    ⭐ Me interesa
+                </a>
+            </div>
+        </section>
+
+        <section class="tarjeta-paquete premium">
+            <div class="header-paquete">👑 Paquete Premium</div>
+            <div class="cuerpo-paquete">
+                <div class="seccion-titulo">🐾 Cuidado de perritas (Lee y Makena) diario</div>
+                <ul>
+                    <li>🧼 Limpieza completa para ambas
+                        <ul>
+                            <li>🛁 baño 2 veces cada mes</li>
+                            <li>🪮 cepillado de pelo diario</li>
+                            <li>✂️ limpieza de uñas</li>
+                            <li>👂 limpieza de oídos</li>
+                        </ul>
+                    </li>
+                    <li>🩺 Atención de salud
+                        <ul>
+                            <li>❤️ curación de heridas</li>
+                            <li>🩹 cuidado para futuras operaciones</li>
+                            <li>🩹 sanación de heridas frecuentes (como las que provoca al rascar su oreja)</li>
+                        </ul>
+                    </li>
+                    <li>🦮 Paseo diario por 20-30 minutos para ambas (paseo individual)</li>
+                    <li>🎓 Entrenamiento básico para Makena (por ejemplo: enseñarle dónde hacer del baño)</li>
+                </ul>
+                <div class="total-parcial">💰 TOTAL: $300MXN</div>
+                
+                <div class="seccion-titulo" style="margin-top: 25px;">🚗 + Lavado de auto</div>
+                <ul>
+                    <li>📋 Lavar el auto 3 veces a la semana o diario si así se requiere con aviso previo (gratis)</li>
+                </ul>
+                
+                <div class="total-final">✨ TOTAL: $300MXN ✨</div>
+                
+                <div class="contenedor-imagen">
+                    <img src="imagenes/lee3.png" alt="Perritas Lee y Makena - Premium" onerror="this.onerror=null; this.src='https://via.placeholder.com/450x300?text=Imagen+Lee+3+🐾';">
+                </div>
+                
+                <a href="https://api.whatsapp.com/send?phone=525649982412&text=¡Hola!%20Me%20interesa%20el%20Paquete%20Premium%20👑%20del%20Proyecto%20Cuidador%20🐾" target="_blank" class="btn-interesa">
+                    🔥 Me interesa
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <a href="index.html" class="enlace-regresar">
+        <button class="btn-regresar">← Inicio</button>
+    </a>
+
+</body>
+</html>
